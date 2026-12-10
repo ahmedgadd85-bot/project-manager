@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة المالك · Project Manager</title>
+<style>
+  :root{
+    --bg:#0b1220; --card:#131c2b; --card2:#0f1726; --line:#243044; --ink:#e8eefc; --muted:#93a3bd;
+    --gold:#d6b06a; --green:#34d399; --blue:#60a5fa; --amber:#fbbf24; --red:#fca5a5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Helvetica Neue",Arial,sans-serif;
+       -webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+  header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 14px}
+  .titles{flex:1 1 auto;min-width:0}
+  h1{font-size:20px;margin:0;letter-spacing:-.2px}
+  .sub{font-size:12px;color:var(--muted);margin-top:3px}
+  button.ref{background:rgba(214,176,106,.14);color:var(--gold);border:1px solid rgba(214,176,106,.5);
+    border-radius:12px;padding:9px 14px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+  button.ref:active{transform:scale(.97)}
+  button.ref[disabled]{opacity:.5}
+  .stamp{flex:1 1 100%;font-size:11.5px;color:var(--muted)}
+  .err{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.5);color:var(--red);
+    border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+  .kpi b{display:block;font-size:26px;line-height:1.15;font-weight:800}
+  .kpi span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+  .kpi.gold b{color:var(--gold)} .kpi.green b{color:var(--green)}
+  .kpi.blue b{color:var(--blue)} .kpi.amber b{color:var(--amber)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .card h2{font-size:14.5px;margin:0 0 10px;display:flex;align-items:center;gap:7px}
+  .card h2 small{font-weight:400;font-size:11.5px;color:var(--muted)}
+  .row{display:flex;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid rgba(36,48,68,.7)}
+  .row:first-of-type{border-top:0}
+  .row .rank{width:22px;color:var(--muted);font-size:12.5px;text-align:center;flex:0 0 auto}
+  .row .nm{flex:1 1 auto;font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .sc{font-size:13px;font-weight:800;color:var(--gold);flex:0 0 auto}
+  .row .xp{font-size:11px;color:var(--muted);flex:0 0 auto;min-width:52px;text-align:left}
+  .row.me{background:rgba(214,176,106,.08);border-radius:10px}
+  .city{margin:9px 0}
+  .city .top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px}
+  .city .top b{font-weight:700}
+  .city .top span{color:var(--muted)}
+  .bar{height:8px;border-radius:99px;background:#1c2740;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px}
+  .note{font-size:11.5px;color:var(--muted);line-height:1.7;margin:2px 0 0}
+  .empty{font-size:13px;color:var(--muted);padding:6px 0}
+  footer{margin-top:18px;font-size:11px;color:var(--muted);text-align:center;line-height:1.8}
+  .dot{width:7px;height:7px;border-radius:99px;background:var(--green);display:inline-block}
+  .loading{font-size:13px;color:var(--muted);padding:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="titles">
+      <h1>لوحة المالك</h1>
+      <div class="sub">Project Manager · قراءة فقط من قاعدة بيانات اللعبة</div>
+    </div>
+    <button class="ref" id="refresh" type="button">تحديث</button>
+    <div class="stamp" id="stamp">…</div>
+  </header>
+
+  <div class="err" id="err" hidden></div>
+
+  <section class="kpis" id="kpis">
+    <div class="kpi"><div class="loading">بنجيب البيانات…</div></div>
+  </section>
+
+  <section class="card" id="top10">
+    <h2>🏆 أعلى ١٠ لاعبين</h2>
+    <div class="loading">…</div>
+  </section>
+
+  <section class="card" id="cities">
+    <h2>🗺️ اللاعبين اللي وصلوا كل مدينة</h2>
+    <div class="loading">…</div>
+  </section>
+
+  <p class="note" id="note"></p>
+
+  <footer>
+    البيانات بتتقرأ من Firestore للقراءة بس. الصفحة دي مش بتكتب ولا بتعدّل أي حاجة.<br>
+    أسماء ونقط ظاهرة أصلاً لكل اللاعبين في الترتيب العام جوه اللعبة.
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var PROJECT = 'project-manager-939ee';
+  var KEY = 'AIzaSyDAD3JzV07eEIDSQc0ArIMkaHx0R67I9Xs';
+  var BASE = 'https://firestore.googleapis.com/v1/projects/' + PROJECT +
+             '/databases/(default)/documents/players';
+
+  // ترتيب المدن وعدد مشاريع كل مدينة (نفس ترتيب اللعبة)
+  var CITIES = [
+    { name: 'بدر', count: 3, color: '#34d399' },
+    { name: 'العبور', count: 4, color: '#38bdf8' },
+    { name: 'الشروق', count: 4, color: '#a78bfa' },
+    { name: 'العاشر من رمضان', count: 6, color: '#f59e0b' },
+    { name: 'القاهرة الجديدة', count: 4, color: '#fb7185' },
+    { name: 'العلمين الجديدة', count: 4, color: '#22d3ee' },
+    { name: 'العاصمة الإدارية', count: 6, color: '#f97316' }
+  ];
+
+  function isPlaceholder(n) {
+    n = String(n == null ? '' : n).replace(/\s+/g, ' ').trim();
+    if (!n) return true;
+    if (/^(باشمهندس|مهندس|م\.?|Eng\.?|Engineer)$/i.test(n)) return true;
+    if (/^(باشمهندس|مهندس|Player|Eng\.?|م\.?)\s*#/i.test(n)) return true;
+    return false;
+  }
+
+  // بداية اليوم بتوقيت القاهرة، مع مراعاة التوقيت الصيفي
+  function cairoOffsetMs(date) {
+    var dtf = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Africa/Cairo', hour12: false,
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+    var p = {};
+    dtf.formatToParts(date).forEach(function (x) { p[x.type] = x.value; });
+    var h = p.hour === '24' ? 0 : Number(p.hour);
+    var asUTC = Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day), h, Number(p.minute), Number(p.second));
+    return asUTC - date.getTime();
+  }
+  function startOfDayCairo(now) {
+    var off = cairoOffsetMs(now);
+    var local = new Date(now.getTime() + off);
+    return new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate()) - off);
+  }
+  function fmtTime(d) {
+    try {
+      return new Intl.DateTimeFormat('ar-EG', {
+        timeZone: 'Africa/Cairo', day: 'numeric', month: 'long',
+        hour: '2-digit', minute: '2-digit'
+      }).format(d);
+    } catch (e) { return d.toISOString(); }
+  }
+  function fmtNum(n) { return Number(n).toLocaleString('ar-EG'); }
+
+  function fetchAll() {
+    var out = [];
+    function page(token) {
+      var url = BASE + '?key=' + KEY + '&pageSize=300' + (token ? '&pageToken=' + encodeURIComponent(token) : '');
+      return fetch(url, { method: 'GET', cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (j) {
+        (j.documents || []).forEach(function (d) { out.push(d); });
+        if (j.nextPageToken && out.length < 3000) return page(j.nextPageToken);
+        return out;
+      });
+    }
+    return page('');
+  }
+
+  function num(d, k) { var f = d.fields || {}; var v = f[k]; return v && v.integerValue != null ? Number(v.integerValue) : 0; }
+  function str(d, k) { var f = d.fields || {}; var v = f[k]; return v && v.stringValue != null ? v.stringValue : ''; }
+
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  function render(docs) {
+    var now = new Date();
+    var dayStart = startOfDayCairo(now).getTime();
+    var weekAgo = now.getTime() - 7 * 86400000;
+
+    var players = docs.map(function (d) {
+      return {
+        name: str(d, 'name').replace(/\s+/g, ' ').trim(),
+        score: num(d, 'score'),
+        xp: num(d, 'xp'),
+        stars: num(d, 'stars'),
+        projects: num(d, 'projects'),
+        tier: str(d, 'tier'),
+        created: d.createTime ? Date.parse(d.createTime) : NaN,
+        updated: d.updateTime ? Date.parse(d.updateTime) : NaN
+      };
+    });
+
+    var total = players.length;
+    var newToday = players.filter(function (p) { return p.created >= dayStart; }).length;
+    var newWeek = players.filter(function (p) { return p.created >= weekAgo; }).length;
+    var activeWeek = players.filter(function (p) { return p.updated >= weekAgo; }).length;
+    var named = players.filter(function (p) { return !isPlaceholder(p.name); });
+    var nameless = total - named.length;
+    var sum = players.reduce(function (n, p) { return n + (p.score > 0 ? p.score : 0); }, 0);
+    var avg = total ? Math.round(sum / total) : 0;
+    var best = players.reduce(function (m, p) { return Math.max(m, p.score); }, 0);
+
+    el('kpis').innerHTML =
+      kpi('gold', fmtNum(total), 'لاعب في الترتيب العام') +
+      kpi('green', fmtNum(newToday), 'جديد النهارده') +
+      kpi('blue', fmtNum(newWeek), 'جديد آخر ٧ أيام') +
+      kpi('amber', fmtNum(activeWeek), 'نشط آخر ٧ أيام') +
+      kpi('gold', fmtNum(avg), 'متوسط النقط') +
+      kpi('', fmtNum(best), 'أعلى نقطة');
+
+    var top = named.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 10);
+    el('top10').innerHTML = '<h2>🏆 أعلى ١٠ لاعبين</h2>' + (top.length ? top.map(function (p, i) {
+      return '<div class="row"><span class="rank">' + (i + 1) + '</span>' +
+        '<span class="nm">' + esc(p.name) + '</span>' +
+        '<span class="xp">' + fmtNum(p.xp) + ' XP</span>' +
+        '<span class="sc">' + fmtNum(p.score) + '</span></div>';
+    }).join('') : '<div class="empty">لسه مفيش لاعبين بأسماء حقيقية في الترتيب.</div>');
+
+    // المدن: العدد بيتحسب من عدد المشاريع المسلّمة، لأن المدينة نفسها مش متخزنة على السيرفر
+    var cum = 0;
+    var rows = CITIES.map(function (c) {
+      var need = cum + 1;   // أول مشروع في المدينة دي
+      var reached = players.filter(function (p) { return p.projects >= need; }).length;
+      cum += c.count;
+      return { name: c.name, reached: reached, color: c.color, need: need };
+    });
+    el('cities').innerHTML = '<h2>🗺️ اللاعبين اللي وصلوا كل مدينة <small>تقديري من عدد المشاريع المسلّمة</small></h2>' +
+      rows.map(function (r) {
+        var pct = total ? Math.round((r.reached / total) * 100) : 0;
+        return '<div class="city"><div class="top"><b>' + esc(r.name) + '</b>' +
+          '<span>' + fmtNum(r.reached) + ' لاعب · ' + fmtNum(pct) + '٪</span></div>' +
+          '<div class="bar"><i style="width:' + pct + '%;background:' + r.color + '"></i></div></div>';
+      }).join('');
+
+    el('note').textContent = nameless > 0
+      ? ('في ' + fmtNum(nameless) + ' صف على السيرفر من غير اسم حقيقي، مش ظاهرين في القائمة فوق ومش بيتعرضوا في الترتيب العام جوه اللعبة.')
+      : '';
+
+    el('stamp').innerHTML = '<span class="dot"></span> آخر تحديث: ' + fmtTime(now) + ' · ' + fmtNum(total) + ' صف';
+    el('err').hidden = true;
+  }
+
+  function kpi(cls, big, label) {
+    return '<div class="kpi ' + cls + '"><b>' + big + '</b><span>' + label + '</span></div>';
+  }
+
+  function load() {
+    var btn = el('refresh');
+    btn.disabled = true;
+    el('stamp').textContent = 'بنجيب البيانات…';
+    fetchAll().then(function (docs) {
+      render(docs);
+    }).catch(function (e) {
+      el('err').hidden = false;
+      el('err').textContent = 'مش عارف أقرأ البيانات دلوقتي (' + e.message + '). جرّب زرار تحديث كمان شوية.';
+      el('stamp').textContent = 'آخر محاولة فشلت: ' + fmtTime(new Date());
+    }).then(function () { btn.disabled = false; });
+  }
+
+  el('refresh').addEventListener('click', load);
+  load();
+  setInterval(load, 5 * 60 * 1000);
+})();
+</script>
+</body>
+</html>
