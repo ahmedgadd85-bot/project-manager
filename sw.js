@@ -1,5 +1,5 @@
 // كاش كامل للتطبيق بعد أول تحميل
-const CACHE = 'pm-v93';
+const CACHE = 'pm-v94';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
