@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Manager · لعبة إدارة مشروعات المقاولات</title>
+<meta name="description" content="لعبة إدارة مشروعات مقاولات بالعربي: تدير مشروع من العقد للتسليم، بأسئلة هندسية حقيقية، فريق، ومدينة بتتبني مع كل مشروع.">
+<style>
+  :root{
+    --bg:#0b1018; --bg2:#0e1521; --card:#141d2b; --line:#22304a;
+    --txt:#e8eef8; --dim:#9fb0c6; --gold:#f6c15a; --gold2:#e0a636; --green:#34c46a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* header */
+  header{position:sticky;top:0;z-index:9;background:rgba(11,16,24,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:14px;height:64px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px}
+  .logo i{width:32px;height:32px;border-radius:9px;background:linear-gradient(180deg,var(--gold),var(--gold2));
+    display:grid;place-items:center;color:#241a06;font-style:normal;font-size:17px}
+  .sp{flex:1}
+  .lang{border:1px solid var(--line);background:#131c29;color:var(--txt);border-radius:10px;padding:7px 13px;
+    font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+  .lang:hover{border-color:var(--gold)}
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:56px 0 44px}
+  .kicker{display:inline-block;border:1px solid rgba(246,193,90,.4);background:rgba(246,193,90,.1);
+    color:var(--gold);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:800;margin-bottom:16px}
+  h1{font-size:40px;line-height:1.22;margin:0 0 14px;font-weight:900;letter-spacing:-.3px}
+  h1 span{color:var(--gold)}
+  .lead{color:var(--dim);font-size:16.5px;margin:0 0 24px;max-width:520px}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--gold),var(--gold2));
+    color:#241a06;font-weight:900;font-size:17px;text-decoration:none;padding:15px 30px;border-radius:14px;
+    box-shadow:0 10px 26px rgba(246,193,90,.22)}
+  .cta:hover{transform:translateY(-1px)}
+  .under{color:var(--dim);font-size:13px;margin-top:12px}
+  .phones{display:flex;gap:14px;justify-content:center;align-items:flex-start}
+  .phone{width:200px;border-radius:26px;border:1px solid #2b3a52;background:#0a0f16;padding:7px;
+    box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .phone img{display:block;width:100%;border-radius:20px}
+  .phone.two{margin-top:34px}
+  /* sections */
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;margin:0 0 8px;font-weight:900}
+  .sub{color:var(--dim);margin:0 0 26px;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .card .ic{font-size:22px;margin-bottom:8px}
+  .card h3{margin:0 0 6px;font-size:16px;font-weight:900}
+  .card p{margin:0;color:var(--dim);font-size:13.5px}
+  /* levels */
+  .levels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .lv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .lv b{display:block;font-size:17px;margin-bottom:4px}
+  .lv .n{color:var(--gold);font-weight:900;font-size:22px}
+  .lv small{color:var(--dim);display:block;font-size:12px;margin-top:6px}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+  .step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;
+    background:rgba(246,193,90,.14);color:var(--gold);margin-bottom:10px;font-size:14px}
+  .step h3{margin:0 0 6px;font-size:15.5px}
+  .step p{margin:0;color:var(--dim);font-size:13.5px}
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .gallery figure{margin:0;background:#0a0f16;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .gallery img{display:block;width:100%}
+  .gallery figcaption{color:var(--dim);font-size:12.5px;padding:9px 12px;text-align:center}
+  /* final cta */
+  .end{text-align:center;padding:56px 0}
+  .end h2{font-size:30px}
+  footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-size:12.5px;text-align:center}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;padding-top:34px}
+    .phones{order:-1}
+    h1{font-size:30px}
+    .grid,.levels,.steps,.gallery{grid-template-columns:1fr 1fr}
+    .phone{width:150px}
+  }
+  @media (max-width:520px){
+    .grid,.levels,.steps{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr 1fr}
+    .bar{height:56px;gap:8px}
+    .logo{font-size:14px;gap:7px;white-space:nowrap;min-width:0}
+    .logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .logo i{width:26px;height:26px;font-size:14px;border-radius:7px;flex:0 0 auto}
+    .lang{padding:6px 10px;font-size:12px;white-space:nowrap}
+    header .cta{padding:8px 13px;font-size:13px;border-radius:10px;white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo"><i>🏗️</i><span data-i18n="brand">Project Manager</span></div>
+    <div class="sp"></div>
+    <button class="lang" id="langBtn" type="button">English</button>
+    <a class="cta" style="padding:10px 18px;font-size:14px;border-radius:11px" href="../" data-i18n="playTop">العب</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="kicker" data-i18n="kicker">لعبة عربية لإدارة مشروعات المقاولات</span>
+      <h1><span data-i18n="h1a">من العقد للتسليم</span><br><span data-i18n="h1b">أنت مدير المشروع</span></h1>
+      <p class="lead" data-i18n="lead">استلم مشروع، دير الميزانية والعمالة والجودة والسلامة، جاوب أسئلة هندسية حقيقية، وسلّم في الميعاد. وكل مشروع بتخلّصه بيبني مدينة.</p>
+      <a class="cta" href="../">▶ <span data-i18n="play">العب دلوقتي</span></a>
+      <div class="under" data-i18n="under">مجانًا · من غير تسجيل · تفتح على الموبايل والكمبيوتر</div>
+    </div>
+    <div class="phones">
+      <div class="phone"><img src="img/LAND-question.webp" alt="سؤال داخل اللعبة" loading="lazy"></div>
+      <div class="phone two"><img src="img/LAND-game.webp" alt="شاشة المشروع" loading="lazy"></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 data-i18n="featTitle">إيه اللي جوّه اللعبة</h2>
+    <p class="sub" data-i18n="featSub">مش لعبة أسئلة بس — إدارة مشروع كاملة بميزانية ووقت وناس.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">💰</div><h3 data-i18n="f1t">ميزانية ومستخلصات</h3><p data-i18n="f1d">دفعة مقدمة، مستخلصات بتتأخر، سحب على المكشوف، وخزنة لازم تقفل في الآخر.</p></div>
+      <div class="card"><div class="ic">👷</div><h3 data-i18n="f2t">عمالة وجودة وسلامة</h3><p data-i18n="f2d">كل يوم شغل بيغيّر الأرقام: الإنتاجية، انجراف الجودة، والسلامة اللي بتقع لو سبتها.</p></div>
+      <div class="card"><div class="ic">📚</div><h3 data-i18n="f3t">أسئلة هندسية حقيقية</h3><p data-i18n="f3d">٨ تخصصات: PMP وHSE وBIM وFIDIC والمدني والعمارة والميكانيكا والمكتب الفني.</p></div>
+      <div class="card"><div class="ic">🏙️</div><h3 data-i18n="f4t">مدينة بتتبني</h3><p data-i18n="f4d">كل مشروع بتسلّمه بينوّر مبنى في المدينة، والمدينة بتفضل معاك في ملفك.</p></div>
+      <div class="card"><div class="ic">🏅</div><h3 data-i18n="f5t">شارات وترتيب</h3><p data-i18n="f5d">شارات إنجاز، ترتيب أسبوعي لكل اللاعبين، وترتيب فرق لو بتلعب مع زمايلك.</p></div>
+      <div class="card"><div class="ic">🎚️</div><h3 data-i18n="f6t">٤ مستويات صعوبة</h3><p data-i18n="f6d">سهل أحداث بس، ومتوسط وصعب ومحترف بأسئلة أكتر ونقاط خبرة أعلى.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-i18n="lvlTitle">المستويات</h2>
+    <p class="sub" data-i18n="lvlSub">كل ما تطلع مستوى، الأسئلة أكتر والنقاط أعلى.</p>
+    <div class="levels">
+      <div class="lv"><b data-i18n="lv1">سهل</b><span class="n" data-i18n="lv1n">أحداث</span><small data-i18n="lv1d">بدون أسئلة — تعلم باللعب</small></div>
+      <div class="lv"><b data-i18n="lv2">متوسط</b><span class="n" data-i18n="lv2n">20</span><small data-i18n="lv2d">سؤال · مشروع واحد</small></div>
+      <div class="lv"><b data-i18n="lv3">صعب</b><span class="n" data-i18n="lv3n">40</span><small data-i18n="lv3d">سؤال · مشروعين</small></div>
+      <div class="lv"><b data-i18n="lv4">محترف</b><span class="n" data-i18n="lv4n">80</span><small data-i18n="lv4d">سؤال · ٤ مشاريع</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-i18n="galTitle">من جوّه اللعبة</h2>
+    <p class="sub" data-i18n="galSub">صور حقيقية من الشاشات.</p>
+    <div class="gallery">
+      <figure><img src="img/LAND-intro.webp" alt="شاشة البداية" loading="lazy"><figcaption data-i18n="g1">شاشة البداية</figcaption></figure>
+      <figure><img src="img/LAND-question.webp" alt="سؤال" loading="lazy"><figcaption data-i18n="g2">سؤال بصورته</figcaption></figure>
+      <figure><img src="img/LAND-game.webp" alt="مشروع" loading="lazy"><figcaption data-i18n="g3">إدارة المشروع</figcaption></figure>
+      <figure><img src="img/LAND-profile.webp" alt="الملف" loading="lazy"><figcaption data-i18n="g4">ملف اللاعب</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-i18n="howTitle">إزاي تلعب</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3 data-i18n="s1t">اختار مشروع</h3><p data-i18n="s1d">اختار المدينة والجهة المالكة والمشروع اللي هتستلمه.</p></div>
+      <div class="step"><b>2</b><h3 data-i18n="s2t">دير المشروع</h3><p data-i18n="s2d">اشتغل يوم بيوم: عمالة، خامات، جودة، سلامة، وأسئلة بتظهر في وقتها.</p></div>
+      <div class="step"><b>3</b><h3 data-i18n="s3t">سلّم وابني المدينة</h3><p data-i18n="s3d">سلّم المراحل، خد نجومك، وشوف مبناك بيطلع في المدينة.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap end">
+  <h2 data-i18n="endTitle">جاهز تستلم أول مشروع؟</h2>
+  <p class="sub" data-i18n="endSub">افتح اللعبة وابدأ من غير تحميل ولا تسجيل.</p>
+  <a class="cta" href="../">▶ <span data-i18n="play">العب دلوقتي</span></a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div data-i18n="foot">Project Manager — لعبة إدارة مشروعات من تصميم أحمد جاد</div>
+  </div>
+</footer>
+
+<script>
+const T = {
+  ar: {
+    brand:'Project Manager', playTop:'العب',
+    kicker:'لعبة عربية لإدارة مشروعات المقاولات',
+    h1a:'من العقد للتسليم', h1b:'أنت مدير المشروع',
+    lead:'استلم مشروع، دير الميزانية والعمالة والجودة والسلامة، جاوب أسئلة هندسية حقيقية، وسلّم في الميعاد. وكل مشروع بتخلّصه بيبني مدينة.',
+    play:'العب دلوقتي', under:'مجانًا · من غير تسجيل · تفتح على الموبايل والكمبيوتر',
+    featTitle:'إيه اللي جوّه اللعبة', featSub:'مش لعبة أسئلة بس — إدارة مشروع كاملة بميزانية ووقت وناس.',
+    f1t:'ميزانية ومستخلصات', f1d:'دفعة مقدمة، مستخلصات بتتأخر، سحب على المكشوف، وخزنة لازم تقفل في الآخر.',
+    f2t:'عمالة وجودة وسلامة', f2d:'كل يوم شغل بيغيّر الأرقام: الإنتاجية، انجراف الجودة، والسلامة اللي بتقع لو سبتها.',
+    f3t:'أسئلة هندسية حقيقية', f3d:'٨ تخصصات: PMP وHSE وBIM وFIDIC والمدني والعمارة والميكانيكا والمكتب الفني.',
+    f4t:'مدينة بتتبني', f4d:'كل مشروع بتسلّمه بينوّر مبنى في المدينة، والمدينة بتفضل معاك في ملفك.',
+    f5t:'شارات وترتيب', f5d:'شارات إنجاز، ترتيب أسبوعي لكل اللاعبين، وترتيب فرق لو بتلعب مع زمايلك.',
+    f6t:'٤ مستويات صعوبة', f6d:'سهل أحداث بس، ومتوسط وصعب ومحترف بأسئلة أكتر ونقاط خبرة أعلى.',
+    lvlTitle:'المستويات', lvlSub:'كل ما تطلع مستوى، الأسئلة أكتر والنقاط أعلى.',
+    lv1:'سهل', lv1n:'أحداث', lv1d:'بدون أسئلة — تعلم باللعب',
+    lv2:'متوسط', lv2n:'20', lv2d:'سؤال · مشروع واحد',
+    lv3:'صعب', lv3n:'40', lv3d:'سؤال · مشروعين',
+    lv4:'محترف', lv4n:'80', lv4d:'سؤال · ٤ مشاريع',
+    galTitle:'من جوّه اللعبة', galSub:'صور حقيقية من الشاشات.',
+    g1:'شاشة البداية', g2:'سؤال بصورته', g3:'إدارة المشروع', g4:'ملف اللاعب',
+    howTitle:'إزاي تلعب',
+    s1t:'اختار مشروع', s1d:'اختار المدينة والجهة المالكة والمشروع اللي هتستلمه.',
+    s2t:'دير المشروع', s2d:'اشتغل يوم بيوم: عمالة، خامات، جودة، سلامة، وأسئلة بتظهر في وقتها.',
+    s3t:'سلّم وابني المدينة', s3d:'سلّم المراحل، خد نجومك، وشوف مبناك بيطلع في المدينة.',
+    endTitle:'جاهز تستلم أول مشروع؟', endSub:'افتح اللعبة وابدأ من غير تحميل ولا تسجيل.',
+    foot:'Project Manager — لعبة إدارة مشروعات من تصميم أحمد جاد'
+  },
+  en: {
+    brand:'Project Manager', playTop:'Play',
+    kicker:'An Arabic construction project-management game',
+    h1a:'From contract to handover', h1b:'you run the project',
+    lead:'Take on a project, manage budget, crew, quality and safety, answer real engineering questions, and deliver on time. Every project you finish builds your city.',
+    play:'Play now', under:'Free · no signup · works on phone and desktop',
+    featTitle:'What is inside', featSub:'Not just a quiz — a full project to manage with money, time and people.',
+    f1t:'Budget and payments', f1d:'Advance payment, late certificates, overdraft, and a treasury you must close in the black.',
+    f2t:'Crew, quality, safety', f2d:'Every working day moves the numbers: productivity, quality drift, and safety that slips if you ignore it.',
+    f3t:'Real engineering questions', f3d:'8 fields: PMP, HSE, BIM, FIDIC, civil, architecture, MEP and technical office.',
+    f4t:'A city that grows', f4d:'Each delivered project lights up a building, and your city stays in your profile.',
+    f5t:'Badges and boards', f5d:'Achievement badges, a weekly board for all players, and team ranking with colleagues.',
+    f6t:'4 difficulty levels', f6d:'Easy is events only; medium, hard and expert add questions and more XP.',
+    lvlTitle:'Levels', lvlSub:'Higher level means more questions and more XP.',
+    lv1:'Easy', lv1n:'Events', lv1d:'no questions — learn by playing',
+    lv2:'Medium', lv2n:'20', lv2d:'questions · one project',
+    lv3:'Hard', lv3n:'40', lv3d:'questions · two projects',
+    lv4:'Expert', lv4n:'80', lv4d:'questions · four projects',
+    galTitle:'Inside the game', galSub:'Real screenshots.',
+    g1:'Start screen', g2:'A question with its image', g3:'Running a project', g4:'Player profile',
+    howTitle:'How to play',
+    s1t:'Pick a project', s1d:'Choose the city, the owner entity and the project you will take on.',
+    s2t:'Run it day by day', s2d:'Work day by day: crew, materials, quality, safety, and questions that come up on the way.',
+    s3t:'Deliver and build', s3d:'Hand over stages, earn your stars, and watch your building rise in the city.',
+    endTitle:'Ready for your first project?', endSub:'Open the game and start — no download, no signup.',
+    foot:'Project Manager — a project-management game by Ahmed Gad'
+  }
+};
+let lang = localStorage.getItem('pm-landing-lang') || 'ar';
+function apply(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const k = el.getAttribute('data-i18n');
+    if (t[k]) el.textContent = t[k];
+  });
+  document.getElementById('langBtn').textContent = lang === 'ar' ? 'English' : 'العربية';
+  document.title = lang === 'ar' ? 'Project Manager · لعبة إدارة مشروعات المقاولات' : 'Project Manager · a construction project-management game';
+  localStorage.setItem('pm-landing-lang', lang);
+}
+document.getElementById('langBtn').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; apply(); });
+apply();
+</script>
+</body>
+</html>
