@@ -1,5 +1,5 @@
 // كاش كامل للتطبيق بعد أول تحميل
-const CACHE = 'pm-v231';
+const CACHE = 'pm-v232';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 // نسخة جديدة بتاخد السيطرة على طول: مفيش انتظار لحد ما كل التابات تتقفل
 self.addEventListener('install', (e) => {
